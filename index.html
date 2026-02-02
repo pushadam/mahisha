@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Question for Mahisha 💕</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #ffeef8 0%, #ffd4e5 50%, #ffe5f3 100%);
+            overflow: hidden;
+            position: relative;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Floating hearts background */
+        .heart-bg {
+            position: fixed;
+            font-size: 30px;
+            opacity: 0.15;
+            animation: float 6s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-30px) rotate(5deg); }
+        }
+
+        .container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 60px 50px;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(255, 105, 180, 0.3);
+            max-width: 600px;
+            position: relative;
+            backdrop-filter: blur(10px);
+            border: 3px solid rgba(255, 182, 193, 0.5);
+        }
+
+        h1 {
+            font-family: 'Pacifico', cursive;
+            color: #ff1744;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .question {
+            font-size: 1.5em;
+            color: #d81b60;
+            margin-bottom: 40px;
+            font-weight: 600;
+            line-height: 1.5;
+        }
+
+        .button-container {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            align-items: center;
+            margin-top: 30px;
+            min-height: 80px;
+            position: relative;
+        }
+
+        button {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 1.3em;
+            font-weight: 600;
+            padding: 18px 45px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        #yesBtn {
+            background: linear-gradient(135deg, #ff1744 0%, #f50057 100%);
+            color: white;
+        }
+
+        #yesBtn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 30px rgba(255, 23, 68, 0.5);
+        }
+
+        #noBtn {
+            background: linear-gradient(135deg, #f8bbd0 0%, #fce4ec 100%);
+            color: #d81b60;
+            transition: none !important;
+            /* FIXED dimensions - never change */
+            width: 180px !important;
+            height: 70px !important;
+            min-width: 180px !important;
+            max-width: 180px !important;
+            min-height: 70px !important;
+            max-height: 70px !important;
+            text-align: center;
+            overflow: hidden;
+            box-sizing: border-box;
+            font-size: 0.9em;
+            line-height: 1.2;
+            white-space: normal;
+            padding: 8px 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        #noBtn.floating {
+            position: fixed;
+            border: 2px solid #ff1744 !important;
+            z-index: 9999;
+        }
+
+        .success-message {
+            display: none;
+            animation: celebrate 0.5s ease-out;
+            max-height: 80vh;
+            overflow-y: auto;
+            padding-right: 10px;
+        }
+
+        /* Smooth scrollbar styling for success message */
+        .success-message::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .success-message::-webkit-scrollbar-track {
+            background: rgba(255, 182, 193, 0.2);
+            border-radius: 10px;
+        }
+
+        .success-message::-webkit-scrollbar-thumb {
+            background: rgba(255, 105, 180, 0.5);
+            border-radius: 10px;
+        }
+
+        .success-message::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 105, 180, 0.7);
+        }
+
+        @keyframes celebrate {
+            0% { transform: scale(0.8); opacity: 0; }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .success-message h2 {
+            font-family: 'Pacifico', cursive;
+            color: #ff1744;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+
+        .success-message p {
+            font-size: 1.3em;
+            color: #d81b60;
+            line-height: 1.6;
+        }
+
+        .date-options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 30px;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .date-option {
+            background: linear-gradient(135deg, #fff0f5 0%, #ffe4e9 100%);
+            border: 3px solid #ffc0cb;
+            border-radius: 20px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Quicksand', sans-serif;
+        }
+
+        .date-option:hover {
+            transform: translateY(-5px);
+            border-color: #ff69b4;
+            background: linear-gradient(135deg, #ffe4e9 0%, #ffd4e5 100%);
+            box-shadow: 0 10px 25px rgba(255, 105, 180, 0.3);
+        }
+
+        .date-option:active {
+            transform: translateY(-2px);
+        }
+
+        .option-emoji {
+            font-size: 2.5em;
+        }
+
+        .option-text {
+            font-size: 1.1em;
+            font-weight: 600;
+            color: #d81b60;
+            text-align: center;
+        }
+
+        .hearts-burst {
+            position: fixed;
+            font-size: 40px;
+            animation: burst 1s ease-out forwards;
+            pointer-events: none;
+        }
+
+        @keyframes burst {
+            0% {
+                transform: translate(0, 0) scale(0);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(var(--tx), var(--ty)) scale(1);
+                opacity: 0;
+            }
+        }
+
+        .emoji {
+            font-size: 3em;
+            margin: 20px 0;
+            display: inline-block;
+            animation: bounce 1s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Mobile Responsive Styles */
+        @media (max-width: 768px) {
+            .container {
+                padding: 40px 25px;
+                max-width: 95%;
+                margin: 10px;
+            }
+
+            h1 {
+                font-size: 2em;
+            }
+
+            .question {
+                font-size: 1.2em;
+                margin-bottom: 30px;
+            }
+
+            button {
+                font-size: 1.1em;
+                padding: 15px 35px;
+            }
+
+            #noBtn {
+                width: 150px !important;
+                height: 65px !important;
+                min-width: 150px !important;
+                max-width: 150px !important;
+                min-height: 65px !important;
+                max-height: 65px !important;
+                font-size: 0.85em;
+                padding: 8px 10px;
+            }
+
+            .button-container {
+                flex-direction: column;
+                gap: 20px;
+                min-height: 120px;
+            }
+
+            .emoji {
+                font-size: 2.5em;
+            }
+
+            .success-message h2 {
+                font-size: 2em;
+            }
+
+            .success-message p {
+                font-size: 1.1em;
+            }
+
+            .date-options {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+
+            .date-option {
+                padding: 15px;
+            }
+
+            .option-emoji {
+                font-size: 2em;
+            }
+
+            .option-text {
+                font-size: 1em;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 30px 20px;
+            }
+
+            h1 {
+                font-size: 1.8em;
+            }
+
+            .question {
+                font-size: 1.1em;
+            }
+
+            button {
+                font-size: 1em;
+                padding: 14px 30px;
+            }
+
+            #noBtn {
+                width: 130px !important;
+                height: 60px !important;
+                min-width: 130px !important;
+                max-width: 130px !important;
+                min-height: 60px !important;
+                max-height: 60px !important;
+                font-size: 0.75em;
+                padding: 6px 8px;
+            }
+
+            .heart-bg {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating hearts background -->
+    <div class="heart-bg" style="top: 10%; left: 10%;">💕</div>
+    <div class="heart-bg" style="top: 20%; right: 15%; animation-delay: 1s;">💖</div>
+    <div class="heart-bg" style="bottom: 15%; left: 20%; animation-delay: 2s;">💗</div>
+    <div class="heart-bg" style="top: 60%; right: 10%; animation-delay: 1.5s;">💝</div>
+    <div class="heart-bg" style="bottom: 30%; right: 25%; animation-delay: 0.5s;">💕</div>
+
+    <div class="container">
+        <div id="questionDiv">
+            <div class="emoji">💝</div>
+            <h1>Hey Mahisha!</h1>
+            <p class="question">Will you be my Valentine? 💕</p>
+            <div class="button-container">
+                <button id="yesBtn">Yes! 💖</button>
+                <button id="noBtn">No</button>
+            </div>
+        </div>
+
+        <div id="successMessage" class="success-message">
+            <div class="emoji">🎉</div>
+            <h2>Yay! 💕</h2>
+            <p>I'm so happy! You've just made my day! 😊</p>
+            <p style="margin-top: 20px;">Now, where would you like to go? 💖</p>
+            
+            <div class="date-options">
+                <button class="date-option" data-place="Restaurant - Romantic dinner 🍝">
+                    <span class="option-emoji">🍝</span>
+                    <span class="option-text">Romantic Dinner</span>
+                </button>
+                <button class="date-option" data-place="Cinema - Movie date 🎬">
+                    <span class="option-emoji">🎬</span>
+                    <span class="option-text">Movie Date</span>
+                </button>
+                <button class="date-option" data-place="Park - Picnic date 🌳">
+                    <span class="option-emoji">🌳</span>
+                    <span class="option-text">Picnic in the Park</span>
+                </button>
+                <button class="date-option" data-place="Cafe - Coffee date ☕">
+                    <span class="option-emoji">☕</span>
+                    <span class="option-text">Coffee Date</span>
+                </button>
+                <button class="date-option" data-place="Beach - Beach walk 🏖️">
+                    <span class="option-emoji">🏖️</span>
+                    <span class="option-text">Beach Walk</span>
+                </button>
+                <button class="date-option" data-place="Surprise me! 🎁">
+                    <span class="option-emoji">🎁</span>
+                    <span class="option-text">Surprise Me!</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const questionDiv = document.getElementById('questionDiv');
+        const successMessage = document.getElementById('successMessage');
+
+        // Track mouse position
+        let mouseX = window.innerWidth / 2;
+        let mouseY = window.innerHeight / 2;
+        let hasMovedOnce = false;
+        let previousX = 0;
+        let previousY = 0;
+
+        // Array of pleading messages
+        const messages = [
+            'No',
+            'Are you sure?',
+            'Pretty please? 🥺',
+            'I\'ll buy you chocolate! 🍫',
+            'Think about it! 💭',
+            'Don\'t be shy! 😊',
+            'I\'ll cook for you! 🍳',
+            'What about flowers? 💐',
+            'Movie night? 🎬',
+            'Please please please! 🙏',
+            'I\'ll be nice! 😇',
+            'Just one chance? 💕',
+            'You know you want to! 😏',
+            'Come on! 💖',
+            'I promise it\'ll be fun! 🎉',
+            'Not accepting "No"! 😤',
+            'Click Yes already! 👆',
+            'The Yes button is right there! 👉',
+            'I\'m not giving up! 💪',
+            'You can\'t escape! 😈',
+            'Resistance is futile! 🤖',
+            'Just say YES! ✨',
+            'I\'m disappearing... 👻',
+            'Goodbye... 😢',
+            'Still here though! 😅',
+            'Okay fine, I\'ll stay forever! ♾️',
+            'This is your life now! 🎭',
+            'Yes is the only option! 🎯',
+            'The No button is a lie! 🤥',
+            'Why are you like this? 😭',
+            'You can click No if you can catch me! 😏'
+        ];
+        
+        let messageIndex = 0;
+
+        // Function to move the No button to a random position
+        function moveButton() {
+            // On first move, make button floating and get its current position
+            if (!hasMovedOnce) {
+                const btnRect = noBtn.getBoundingClientRect();
+                noBtn.classList.add('floating');
+                
+                // Get viewport dimensions
+                const viewportWidth = window.innerWidth;
+                const viewportHeight = window.innerHeight;
+                
+                // Determine button size
+                let BUTTON_WIDTH, BUTTON_HEIGHT;
+                if (viewportWidth <= 480) {
+                    BUTTON_WIDTH = 130;
+                    BUTTON_HEIGHT = 60;
+                } else if (viewportWidth <= 768) {
+                    BUTTON_WIDTH = 150;
+                    BUTTON_HEIGHT = 65;
+                } else {
+                    BUTTON_WIDTH = 180;
+                    BUTTON_HEIGHT = 70;
+                }
+                
+                // Make sure initial position is within viewport
+                let initialX = btnRect.left;
+                let initialY = btnRect.top;
+                
+                // Clamp to viewport bounds with padding
+                const PADDING = 20;
+                initialX = Math.max(PADDING, Math.min(initialX, viewportWidth - BUTTON_WIDTH - PADDING));
+                initialY = Math.max(PADDING, Math.min(initialY, viewportHeight - BUTTON_HEIGHT - PADDING));
+                
+                noBtn.style.left = initialX + 'px';
+                noBtn.style.top = initialY + 'px';
+                hasMovedOnce = true;
+                
+                console.log('Initial floating position:', { initialX, initialY, viewportWidth, viewportHeight });
+                
+                // Small delay before actually moving to new position
+                setTimeout(() => moveToNewPosition(), 50);
+                return;
+            }
+            
+            moveToNewPosition();
+        }
+        
+        function moveToNewPosition() {
+            // Get viewport dimensions
+            const viewportWidth = window.innerWidth;
+            const viewportHeight = window.innerHeight;
+            
+            // FIXED button dimensions based on screen size
+            let BUTTON_WIDTH, BUTTON_HEIGHT;
+            
+            if (viewportWidth <= 480) {
+                BUTTON_WIDTH = 130;
+                BUTTON_HEIGHT = 60;
+            } else if (viewportWidth <= 768) {
+                BUTTON_WIDTH = 150;
+                BUTTON_HEIGHT = 65;
+            } else {
+                BUTTON_WIDTH = 180;
+                BUTTON_HEIGHT = 70;
+            }
+            
+            // Get current position for "previous position" tracking
+            const btnRect = noBtn.getBoundingClientRect();
+            previousX = btnRect.left + BUTTON_WIDTH / 2;
+            previousY = btnRect.top + BUTTON_HEIGHT / 2;
+            
+            // ULTRA CONSERVATIVE PADDING - guarantee button never goes near edges
+            const PADDING = 50;
+            
+            // Calculate the ABSOLUTELY SAFE movement area
+            // Left edge: at least 50px from left
+            const minX = PADDING;
+            // Right edge: button right side must be at least 50px from right edge
+            const maxX = viewportWidth - BUTTON_WIDTH - PADDING;
+            // Top edge: at least 50px from top
+            const minY = PADDING;
+            // Bottom edge: button bottom must be at least 50px from bottom edge
+            const maxY = viewportHeight - BUTTON_HEIGHT - PADDING;
+            
+            // EMERGENCY: If screen is ridiculously small, use smaller padding
+            let finalMinX = minX;
+            let finalMaxX = maxX;
+            let finalMinY = minY;
+            let finalMaxY = maxY;
+            
+            // Ensure we have at least 50px of space to move
+            if (maxX < minX) {
+                finalMinX = 10;
+                finalMaxX = Math.max(finalMinX + 50, viewportWidth - BUTTON_WIDTH - 10);
+            }
+            if (maxY < minY) {
+                finalMinY = 10;
+                finalMaxY = Math.max(finalMinY + 50, viewportHeight - BUTTON_HEIGHT - 10);
+            }
+            
+            // Generate random positions and pick best one
+            let bestX = finalMinX;
+            let bestY = finalMinY;
+            let maxScore = 0;
+            
+            for (let i = 0; i < 15; i++) {
+                // Random position STRICTLY within safe boundaries
+                const randX = finalMinX + Math.random() * (finalMaxX - finalMinX);
+                const randY = finalMinY + Math.random() * (finalMaxY - finalMinY);
+                
+                const centerX = randX + BUTTON_WIDTH / 2;
+                const centerY = randY + BUTTON_HEIGHT / 2;
+                
+                // Distance from mouse
+                const distToMouse = Math.sqrt(
+                    Math.pow(mouseX - centerX, 2) + 
+                    Math.pow(mouseY - centerY, 2)
+                );
+                
+                // Distance from previous position
+                const distToPrev = Math.sqrt(
+                    Math.pow(previousX - centerX, 2) + 
+                    Math.pow(previousY - centerY, 2)
+                );
+                
+                // Combined score
+                const score = distToMouse + distToPrev;
+                
+                if (score > maxScore) {
+                    maxScore = score;
+                    bestX = randX;
+                    bestY = randY;
+                }
+            }
+            
+            // ABSOLUTE FINAL CLAMP - button MUST be within safe zone
+            let finalX = Math.max(finalMinX, Math.min(bestX, finalMaxX));
+            let finalY = Math.max(finalMinY, Math.min(bestY, finalMaxY));
+            
+            // PARANOID CHECK: Verify button won't go off screen
+            // If button right edge would exceed viewport, move it left
+            if (finalX + BUTTON_WIDTH > viewportWidth) {
+                finalX = viewportWidth - BUTTON_WIDTH - 10;
+            }
+            // If button left edge would be negative, move it right
+            if (finalX < 0) {
+                finalX = 10;
+            }
+            // If button bottom edge would exceed viewport, move it up
+            if (finalY + BUTTON_HEIGHT > viewportHeight) {
+                finalY = viewportHeight - BUTTON_HEIGHT - 10;
+            }
+            // If button top edge would be negative, move it down
+            if (finalY < 0) {
+                finalY = 10;
+            }
+            
+            // Apply position
+            noBtn.style.left = Math.round(finalX) + 'px';
+            noBtn.style.top = Math.round(finalY) + 'px';
+            
+            // DEBUG - log to verify (you can remove this later)
+            console.log('Button moved to:', {
+                x: finalX,
+                y: finalY,
+                buttonRight: finalX + BUTTON_WIDTH,
+                buttonBottom: finalY + BUTTON_HEIGHT,
+                viewportWidth,
+                viewportHeight,
+                isVisible: (finalX >= 0 && finalY >= 0 && finalX + BUTTON_WIDTH <= viewportWidth && finalY + BUTTON_HEIGHT <= viewportHeight)
+            });
+            
+            // Update button text
+            if (messageIndex < messages.length - 1) {
+                messageIndex++;
+            }
+            noBtn.textContent = messages[messageIndex];
+        }
+
+        // Move button on mouse enter (when cursor gets close)
+        noBtn.addEventListener('mouseenter', moveButton);
+
+        // Also move on click attempt (just in case someone is really fast)
+        noBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            moveButton();
+        });
+
+        // Move button on touch for mobile devices
+        noBtn.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            moveButton();
+        });
+
+        // Track mouse position continuously and move button if cursor gets too close
+        let lastMoveTime = 0;
+        const moveCooldown = 200; // milliseconds between moves
+
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+            
+            // Check cooldown to prevent too rapid movements
+            const currentTime = Date.now();
+            if (currentTime - lastMoveTime < moveCooldown) {
+                return;
+            }
+            
+            // Get button position and dimensions
+            const btnRect = noBtn.getBoundingClientRect();
+            const btnCenterX = btnRect.left + btnRect.width / 2;
+            const btnCenterY = btnRect.top + btnRect.height / 2;
+            
+            // Calculate distance between mouse and button center
+            const distanceX = mouseX - btnCenterX;
+            const distanceY = mouseY - btnCenterY;
+            const distance = Math.sqrt(distanceX * distanceX + distanceY * distanceY);
+            
+            // Adjust detection radius based on screen size (smaller for mobile)
+            const isMobile = window.innerWidth <= 768;
+            const detectionRadius = isMobile ? 120 : 150;
+            
+            if (distance < detectionRadius) {
+                lastMoveTime = currentTime;
+                moveButton();
+            }
+        });
+        
+        // Also track touches for mobile
+        document.addEventListener('touchmove', (e) => {
+            if (e.touches.length > 0) {
+                mouseX = e.touches[0].clientX;
+                mouseY = e.touches[0].clientY;
+                
+                const currentTime = Date.now();
+                if (currentTime - lastMoveTime < moveCooldown) {
+                    return;
+                }
+                
+                const btnRect = noBtn.getBoundingClientRect();
+                const btnCenterX = btnRect.left + btnRect.width / 2;
+                const btnCenterY = btnRect.top + btnRect.height / 2;
+                
+                const distanceX = mouseX - btnCenterX;
+                const distanceY = mouseY - btnCenterY;
+                const distance = Math.sqrt(distanceX * distanceX + distanceY * distanceY);
+                
+                const detectionRadius = 120;
+                
+                if (distance < detectionRadius) {
+                    lastMoveTime = currentTime;
+                    moveButton();
+                }
+            }
+        });
+
+        // Handle window resize to keep button visible
+        let resizeTimeout;
+        window.addEventListener('resize', () => {
+            // Only reposition if button is already floating
+            if (!hasMovedOnce) return;
+            
+            // Debounce resize events
+            clearTimeout(resizeTimeout);
+            resizeTimeout = setTimeout(() => {
+                const windowWidth = window.innerWidth;
+                const windowHeight = window.innerHeight;
+                
+                // FIXED dimensions based on screen size
+                let BUTTON_WIDTH, BUTTON_HEIGHT;
+                if (windowWidth <= 480) {
+                    BUTTON_WIDTH = 130;
+                    BUTTON_HEIGHT = 60;
+                } else if (windowWidth <= 768) {
+                    BUTTON_WIDTH = 150;
+                    BUTTON_HEIGHT = 65;
+                } else {
+                    BUTTON_WIDTH = 180;
+                    BUTTON_HEIGHT = 70;
+                }
+                
+                const btnRect = noBtn.getBoundingClientRect();
+                
+                // Check if button is out of bounds
+                const isOutOfBounds = 
+                    btnRect.right > windowWidth || 
+                    btnRect.bottom > windowHeight ||
+                    btnRect.left < 0 ||
+                    btnRect.top < 0;
+                
+                // If out of bounds, reposition it
+                if (isOutOfBounds) {
+                    const padding = 20;
+                    let newX = btnRect.left;
+                    let newY = btnRect.top;
+                    
+                    // Adjust X if needed
+                    if (btnRect.right > windowWidth) {
+                        newX = windowWidth - BUTTON_WIDTH - padding;
+                    }
+                    if (btnRect.left < 0) {
+                        newX = padding;
+                    }
+                    
+                    // Adjust Y if needed
+                    if (btnRect.bottom > windowHeight) {
+                        newY = windowHeight - BUTTON_HEIGHT - padding;
+                    }
+                    if (btnRect.top < 0) {
+                        newY = padding;
+                    }
+                    
+                    // Clamp to safe bounds
+                    newX = Math.max(padding, Math.min(newX, windowWidth - BUTTON_WIDTH - padding));
+                    newY = Math.max(padding, Math.min(newY, windowHeight - BUTTON_HEIGHT - padding));
+                    
+                    noBtn.style.left = newX + 'px';
+                    noBtn.style.top = newY + 'px';
+                }
+            }, 150);
+        });
+
+        // Yes button handler
+        yesBtn.addEventListener('click', () => {
+            createHeartsBurst();
+            questionDiv.style.display = 'none';
+            successMessage.style.display = 'block';
+            
+            // Setup date option handlers after success message is shown
+            setupDateOptionHandlers();
+        });
+
+        // Function to setup date option click handlers
+        function setupDateOptionHandlers() {
+            const dateButtons = document.querySelectorAll('.date-option');
+            console.log('Setting up handlers for', dateButtons.length, 'date option buttons');
+            
+            dateButtons.forEach(button => {
+                // Remove any existing listeners by cloning
+                const newButton = button.cloneNode(true);
+                button.parentNode.replaceChild(newButton, button);
+                
+                // Add fresh click listener
+                newButton.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    const place = this.getAttribute('data-place');
+                    console.log('Date option clicked:', place);
+                    handleDateSelection(place);
+                });
+            });
+        }
+
+
+        function handleDateSelection(place) {
+            console.log('handleDateSelection called with:', place);
+            
+            // Ask for Telegram username
+            const telegramUsername = prompt('Enter your Telegram username (without @) to send your choice:');
+            
+            console.log('Username entered:', telegramUsername);
+            
+            if (!telegramUsername) {
+                alert('Please enter a Telegram username to continue! 💕');
+                return;
+            }
+
+            // Create the message
+            const message = `Hi! 💕 I said YES to being your Valentine! 🎉\n\nFor our date, I'd love to go: ${place}\n\nCan't wait! 😊💖`;
+            
+            console.log('Message created:', message);
+            
+            // Encode the message for URL
+            const encodedMessage = encodeURIComponent(message);
+            
+            // Create a clean username (remove @ if user added it)
+            const cleanUsername = telegramUsername.replace('@', '');
+            
+            console.log('Clean username:', cleanUsername);
+            
+            // Try multiple approaches for better compatibility
+            
+            // Approach 1: Try Telegram Web (most reliable)
+            const telegramWebUrl = `https://t.me/${cleanUsername}?text=${encodedMessage}`;
+            
+            console.log('Telegram URL:', telegramWebUrl);
+            
+            // Show options to user
+            const userChoice = confirm(
+                `Perfect! 💕 Your choice: ${place}\n\n` +
+                `Click OK to open Telegram and send your message to @${cleanUsername}\n\n` +
+                `(Or click Cancel to copy the message instead)`
+            );
+            
+            console.log('User chose to open Telegram:', userChoice);
+            
+            if (userChoice) {
+                // User wants to open Telegram
+                console.log('Attempting to open Telegram...');
+                const newWindow = window.open(telegramWebUrl, '_blank');
+                console.log('Window.open returned:', newWindow);
+                
+                // Fallback if popup was blocked
+                setTimeout(() => {
+                    if (!newWindow || newWindow.closed || typeof newWindow.closed == 'undefined') {
+                        console.log('Telegram window was blocked or closed');
+                        // Popup was blocked, show instructions
+                        const copyChoice = confirm(
+                            'Telegram could not be opened automatically. 😕\n\n' +
+                            'Click OK to copy your message, then:\n' +
+                            '1. Open Telegram manually\n' +
+                            '2. Search for @' + cleanUsername + '\n' +
+                            '3. Paste your message\n\n' +
+                            'Click Cancel to try opening Telegram again.'
+                        );
+                        
+                        if (copyChoice) {
+                            copyMessageToClipboard(message, cleanUsername);
+                        } else {
+                            // Try again with a direct link
+                            console.log('Trying to redirect to Telegram URL');
+                            alert('Opening Telegram...\n\nIf it doesn\'t open, please visit:\nt.me/' + cleanUsername);
+                            window.location.href = telegramWebUrl;
+                        }
+                    } else {
+                        console.log('Telegram window opened successfully');
+                    }
+                }, 1000);
+            } else {
+                // User wants to copy the message
+                console.log('User chose to copy message instead');
+                copyMessageToClipboard(message, cleanUsername);
+            }
+        }
+        
+        function copyMessageToClipboard(message, username) {
+            console.log('copyMessageToClipboard called');
+            // Try to copy to clipboard
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                console.log('Using clipboard API');
+                navigator.clipboard.writeText(message).then(() => {
+                    console.log('Message copied successfully');
+                    alert('✅ Message copied to clipboard!\n\nNow:\n1. Open Telegram\n2. Search for @' + username + '\n3. Paste and send! 💕');
+                }).catch((err) => {
+                    // Fallback if clipboard API fails
+                    console.error('Clipboard API failed:', err);
+                    showMessageInAlert(message, username);
+                });
+            } else {
+                // Fallback for older browsers
+                console.log('Clipboard API not available, using fallback');
+                showMessageInAlert(message, username);
+            }
+        }
+        
+        function showMessageInAlert(message, username) {
+            console.log('showMessageInAlert called');
+            alert('Here\'s your message for @' + username + ':\n\n' + message + '\n\nPlease copy it and send it in Telegram! 💕');
+        }
+
+        // Create hearts burst effect
+        function createHeartsBurst() {
+            const hearts = ['💕', '💖', '💗', '💝', '💘'];
+            const container = document.querySelector('.container');
+            const rect = container.getBoundingClientRect();
+            const centerX = rect.left + rect.width / 2;
+            const centerY = rect.top + rect.height / 2;
+
+            for (let i = 0; i < 20; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'hearts-burst';
+                heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+                heart.style.left = centerX + 'px';
+                heart.style.top = centerY + 'px';
+                
+                const angle = (Math.PI * 2 * i) / 20;
+                const distance = 100 + Math.random() * 100;
+                heart.style.setProperty('--tx', Math.cos(angle) * distance + 'px');
+                heart.style.setProperty('--ty', Math.sin(angle) * distance + 'px');
+                
+                document.body.appendChild(heart);
+                
+                setTimeout(() => heart.remove(), 1000);
+            }
+        }
+
+
+    </script>
+</body>
+</html>
